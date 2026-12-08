@@ -109,6 +109,10 @@
       {
         "name": "sm",
         "value": "640px"
+      },
+      {
+        "name": "landscape-phone",
+        "value": "(orientation: landscape) and (max-height: 560px)"
       }
     ]
   },
@@ -173,6 +177,11 @@
         "name": "The Handmade Rule",
         "body": "Prefer tape, tilt, wobble and texture to clean UI. No gradients, glassmorphism, pill buttons or rounded cards.",
         "section": "shapes"
+      },
+      {
+        "name": "The Logo Gives Way Rule",
+        "body": "When space runs short, the logo shrinks; the note, ticket and links never overlap it or each other.",
+        "section": "layout"
       }
     ],
     "dos": [

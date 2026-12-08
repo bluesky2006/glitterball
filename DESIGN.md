@@ -101,14 +101,15 @@ One loud ink colour over a faded photograph; everything else is black or white.
 
 ## Layout
 
-One fixed, non-scrolling viewport, centred on a single column:
+One fixed, non-scrolling viewport (100dvh), stacked as a single centred column:
 
-- Logo centred, nudged up 2rem, inside 1.5rem padding (3rem from 640px).
-- Post-it fixed 8rem from the bottom, centred, max 240px wide.
-- Ticket button (when live) fixed at 75% height, centred.
-- Social icons fixed 2rem from the bottom, centred, 2rem apart; sound toggle 2rem from bottom-left.
+1. **Logo** takes whatever height is left (1.5rem padding, 3rem from 640px) and shrinks to fit, so it never collides with the note however long the party details run.
+2. **Post-it**, max 240px wide, with the **ticket button** 1.75rem beneath it when tickets are on sale.
+3. **Social links**, 3rem below, 2rem from the bottom edge. Sound toggle fixed 2rem from bottom-left (top-left on phones under 480px).
 
-The same layout serves phone and desktop; only the logo padding changes. Parallax (desktop pointer) shifts the photo up to 18px.
+On phones held sideways (landscape, height ≤ 560px) the column splits in two: logo on the left, note, ticket and links stacked on the right. Parallax (desktop pointer) shifts the photo up to 18px.
+
+**The Logo Gives Way Rule.** When space runs short, the logo shrinks; the note, ticket and links never overlap it or each other.
 
 ## Elevation & Depth
 
