@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="en" class="h-full w-full bg-black">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>g l i t t e r b a l l</title>
+    <title>glitterball</title>
+    <meta name="description" content="glitterball, a club night in Somerset." />
     <link rel="stylesheet" href="https://use.typekit.net/nou3iun.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,69 +14,49 @@
     <link rel="icon" type="image/png" sizes="16x16" href="./favicon/favicon-16x16.png" />
     <link rel="manifest" href="./favicon/site.webmanifest" />
     <link rel="stylesheet" href="styles.css" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              bloomie: ["hello-bloomie-serif", "serif"],
-            },
-          },
-        },
-      };
-    </script>
   </head>
-  <body
-    class="m-0 p-0 h-full w-full flex justify-center items-center overflow-hidden"
-  >
+  <body>
+    <h1 class="sr-only">glitterball</h1>
     <!-- Glitterball logo animation -->
     <!-- Frame 1 -->
     <div
-      id="frame1"
-      class="hidden justify-center items-center w-full h-full p-6 sm:p-12 box-border [&.visible]:flex visible"
+      id="frame1" class="frame visible"
     >
       <div id="frame1-svg" class="logo-art" aria-hidden="true"></div>
     </div>
 
     <!-- Frame 2 -->
     <div
-      id="frame2"
-      class="hidden justify-center items-center w-full h-full p-6 sm:p-12 box-border [&.visible]:flex"
+      id="frame2" class="frame"
     >
       <div id="frame2-svg" class="logo-art" aria-hidden="true"></div>
     </div>
 
-    <!-- Ticket link (re-enable when tickets are available) -->
-    <!-- <a
-      href="https://buytickets.at/glitterball1/2006928"
-      target="_blank"
-      rel="noopener"
-      id="ticket-box"
-      class="fixed top-[75%] left-1/2 -translate-x-1/2 translate-y-[-50%] text-white font-bloomie text-xl tracking-widest px-8 py-4 rounded-lg flex justify-center items-center text-center shadow-[0_4px_12px_rgba(0,0,0,0.2)] cursor-pointer transition-transform duration-200 hover:translate-y-[calc(-50%_-_10px)] outline-dashed outline-3 outline-current no-underline"
-    >
-      Tickets
-    </a> -->
-
-    <!-- Info text -->
-    <div class="fixed bottom-32 w-screen text-center pointer-events-none z-10 px-6">
-      <p
-        id="scrolling-text"
-        class="inline-block text-2xl font-normal max-w-[240px] leading-snug"
-      ></p>
+    <!-- Party info, and the ticket link underneath it -->
+    <div class="post-it-wrap">
+      <p id="scrolling-text"></p>
+      <!-- Ticket link (re-enable when tickets are available) -->
+      <!-- <a
+        href="https://buytickets.at/glitterball1/2006928"
+        target="_blank"
+        rel="noopener"
+        id="ticket-box"
+      >
+        Tickets
+      </a> -->
     </div>
 
     <!-- Social logos -->
-    <div class="fixed bottom-8 flex flex-row items-center gap-8 z-[1000]">
+    <div class="socials">
       <!-- Mixcloud logo -->
       <a
         href="https://www.mixcloud.com/_Glitterball_/"
         target="_blank"
         rel="noopener"
         aria-label="Glitterball on Mixcloud"
-        class="inline-block w-[135px] text-current transition-transform duration-200 ease-in-out hover:scale-110 hover:text-current"
+        class="social social-wide"
       >
-        <svg viewBox="0 0 171 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 171 20" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path
             fill-rule="evenodd"
             clip-rule="evenodd"
@@ -91,9 +72,9 @@
         target="_blank"
         rel="noopener"
         aria-label="Glitterball on Instagram"
-        class="inline-block w-[30px] text-current transition-transform duration-200 ease-in-out hover:scale-125 hover:text-current"
+        class="social"
       >
-        <svg viewBox="0 0 448 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 448 512" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path
             fill="currentColor"
             d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9
@@ -126,7 +107,7 @@
       <!-- Email logo -->
       <a
         href="mailto:simon.busby@gmail.com"
-        class="inline-block w-[30px] text-current transition-transform duration-200 ease-in-out hover:scale-125 hover:text-current"
+        class="social"
         aria-label="Email Glitterball"
       >
         <svg

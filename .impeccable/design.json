@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T22:50:26.843644",
+  "title": "Design System: glitterball",
+  "extensions": {
+    "colorMeta": {
+      "neon-accent": {
+        "role": "primary",
+        "displayName": "Neon Ink (random per photo)",
+        "canonical": "hsl(random 0-360, 80-100%, 55-75%)",
+        "tonalRamp": [
+          "#0b3d33",
+          "#12695a",
+          "#1c9a84",
+          "#2fc7ac",
+          "#6ef5d9",
+          "#9af8e4",
+          "#c4fbef",
+          "#eafef9"
+        ]
+      },
+      "page-black": {
+        "role": "neutral",
+        "displayName": "Page Black",
+        "tonalRamp": [
+          "#000000",
+          "#111111",
+          "#222222",
+          "#333333",
+          "#555555",
+          "#888888",
+          "#bbbbbb",
+          "#eeeeee"
+        ]
+      },
+      "ink-black": {
+        "role": "neutral",
+        "displayName": "Ink Black"
+      },
+      "ink-white": {
+        "role": "neutral",
+        "displayName": "Ink White"
+      },
+      "masking-tape": {
+        "role": "neutral",
+        "displayName": "Masking Tape"
+      }
+    },
+    "typographyMeta": {
+      "note": {
+        "displayName": "Note (Caveat)",
+        "purpose": "All words said to the visitor, on the post-it."
+      },
+      "label": {
+        "displayName": "Label (hello-bloomie-serif)",
+        "purpose": "Ticket button."
+      }
+    },
+    "shadows": [
+      {
+        "name": "paper-on-board",
+        "value": "4px 6px 16px rgba(0,0,0,0.45), 1px 1px 0 rgba(0,0,0,0.1)",
+        "purpose": "Post-it."
+      },
+      {
+        "name": "tape",
+        "value": "0 1px 4px rgba(0,0,0,0.2)",
+        "purpose": "Tape strip."
+      },
+      {
+        "name": "lifted-ticket",
+        "value": "0 4px 12px rgba(0,0,0,0.2)",
+        "purpose": "Ticket button."
+      },
+      {
+        "name": "neon-glow",
+        "value": "brightness(1.6) drop-shadow(0 0 12px currentColor)",
+        "purpose": "Logo shimmer (filter)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "bg-crossfade",
+        "value": "opacity 0.8s ease",
+        "purpose": "Photo change."
+      },
+      {
+        "name": "logo-boil",
+        "value": "700ms frame swap",
+        "purpose": "Hand-drawn logo wobble."
+      },
+      {
+        "name": "logo-shimmer",
+        "value": "0.9s ease-in-out, every 3-8s",
+        "purpose": "Neon glow pulse."
+      },
+      {
+        "name": "hover-pop",
+        "value": "transform 0.2s ease-in-out",
+        "purpose": "Icons and buttons."
+      },
+      {
+        "name": "ticket-wiggle",
+        "value": "0.2s ease-in-out x2, every 5s",
+        "purpose": "Ticket attention."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Post-it",
+      "kind": "custom",
+      "refersTo": "post-it",
+      "description": "Handwritten note taped over the photo; carries party details or the message.",
+      "html": "<p class=\"ds-postit\">Thanks to everyone who came to the last party! Stay tuned for our next date... xx</p>",
+      "css": "@import url('https://fonts.googleapis.com/css2?family=Caveat&display=swap'); .ds-postit{position:relative;display:inline-block;max-width:240px;margin:24px;padding:1rem 1.4rem 1.2rem;background:#6EF5D9;color:#000;font-family:Caveat,cursive;font-size:1.5rem;line-height:1.375;letter-spacing:.04em;text-align:center;border-radius:2px;transform:rotate(-3deg);box-shadow:4px 6px 16px rgba(0,0,0,.45),1px 1px 0 rgba(0,0,0,.1);transition:transform .25s ease}.ds-postit::before{content:'';position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(1deg);width:44px;height:22px;background:rgba(240,220,180,.55);box-shadow:0 1px 4px rgba(0,0,0,.2);border-radius:1px}.ds-postit:hover{transform:rotate(-1deg) scale(1.04)}"
+    },
+    {
+      "name": "Ticket button",
+      "kind": "button",
+      "refersTo": "ticket-button",
+      "description": "Accent ticket link with dashed outline; shown only while tickets are on sale.",
+      "html": "<a class=\"ds-ticket\" href=\"#\">Tickets</a>",
+      "css": ".ds-ticket{display:inline-block;margin:24px;padding:1rem 2rem;background:#6EF5D9;color:#000;font-family:hello-bloomie-serif,serif;font-size:1.25rem;letter-spacing:.1em;text-decoration:none;border-radius:8px;outline:3px dashed #6EF5D9;outline-offset:4px;box-shadow:0 4px 12px rgba(0,0,0,.2);transition:transform .2s}.ds-ticket:hover,.ds-ticket:focus-visible{transform:translateY(-10px)}"
+    },
+    {
+      "name": "Social icons",
+      "kind": "nav",
+      "refersTo": "social-icon",
+      "description": "Instagram and email glyphs in the accent, scaling on hover.",
+      "html": "<nav class=\"ds-social\"><a href=\"#\" aria-label=\"Instagram\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"17.5\" cy=\"6.5\" r=\"1\" fill=\"currentColor\"/></svg></a><a href=\"#\" aria-label=\"Email\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2l-10 7L2 6zm0 2.5V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8.5l-10 7-10-7z\"/></svg></a></nav>",
+      "css": ".ds-social{display:flex;gap:2rem;padding:24px;background:#222;color:#6EF5D9}.ds-social a{display:inline-block;width:30px;color:inherit;transition:transform .2s ease-in-out}.ds-social a:hover,.ds-social a:focus-visible{transform:scale(1.25)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Photocopied Flyer",
+    "overview": "The site is a rave flyer pinned to a corkboard: a found photograph fills the sheet, the name is stamped across it in loud neon ink, and a handwritten note is taped on with the details. Everything sits on the photo, nothing in front of it. The page is one screen, no scrolling. Scroll, swipe or tap pulls the next flyer from the pile: a new vintage photo and a new ink colour.\n\nThe mood is warm, a bit wistful, and homemade. Imagery is faded 70s\u201390s stock and snapshot photography (skies, coasts, houses, weather); the neon ink is what makes it a party. Character comes from wobble and tilt (the two-frame boiling logo, the post-it's random angle, the tape), not from polish.",
+    "keyCharacteristics": [
+      "Full-bleed vintage photo as the only surface, crossfaded on every change.",
+      "One random neon accent per photo, shared by every UI element.",
+      "Hand-drawn wordmark tilted on a diagonal, boiling between two frames.",
+      "Handwritten note on a taped post-it carries all the words.",
+      "Slow glitter falling over everything."
+    ],
+    "rules": [
+      {
+        "name": "The One Ink Rule",
+        "body": "At any moment the UI uses exactly one accent colour. Logo, note, icons and buttons always share it, and it changes only when the photo changes. Never introduce a second accent or a fixed brand colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Auto-Contrast Rule",
+        "body": "Text set on the accent is black or white, picked by luminance. Never hard-code a text colour on accent surfaces.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lowercase Name Rule",
+        "body": "It is always \"glitterball\", lowercase, and on the page it appears only as the logo artwork. Don't retype the name in a font.",
+        "section": "typography"
+      },
+      {
+        "name": "The Photo Is the Canvas Rule",
+        "body": "No panels, cards, scrims or solid colour blocks over the photo, apart from the post-it (and the ticket button when tickets are on sale).",
+        "section": "elevation"
+      },
+      {
+        "name": "The Handmade Rule",
+        "body": "Prefer tape, tilt, wobble and texture to clean UI. No gradients, glassmorphism, pill buttons or rounded cards.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** take every UI colour from the current accent (`currentColor`), and change it only with the photo.",
+      "**Do** use faded vintage stock or snapshot photography, full-bleed with `cover`, crossfaded over 0.8s.",
+      "**Do** put words on the post-it in Caveat, tilted and taped.",
+      "**Do** keep the page a single, non-scrolling screen.",
+      "**Do** keep the logo as the SVG artwork with its two-frame boil."
+    ],
+    "donts": [
+      "**Don't** use two accent colours at once, or a fixed brand colour.",
+      "**Don't** put panels, cards, scrims or solid blocks over the photo (the post-it and ticket are the exceptions).",
+      "**Don't** use gradients, glassmorphism, pill shapes or slick rounded UI.",
+      "**Don't** type \"glitterball\" in a font or capitalise it.",
+      "**Don't** use crisp modern stock photography; images should look found, faded and analogue."
+    ]
+  }
+}

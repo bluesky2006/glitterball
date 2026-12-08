@@ -1,3 +1,99 @@
+/* Base (replaces the Tailwind CDN) */
+*, ::before, ::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; }
+html { background: #000; }
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+p { margin: 0; }
+a { color: inherit; }
+svg { display: block; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 2px dashed currentColor;
+  outline-offset: 6px;
+}
+
+/* Logo frames */
+.frame {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 1.5rem;
+}
+.frame.visible { display: flex; }
+@media (min-width: 640px) {
+  .frame { padding: 3rem; }
+}
+
+/* Post-it position */
+.post-it-wrap {
+  position: fixed;
+  bottom: 8rem;
+  width: 100vw;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+  text-align: center;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Social links */
+.socials {
+  position: fixed;
+  bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  z-index: 1000;
+  /* keeps neon icons legible on bright photos */
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+}
+.social {
+  display: inline-block;
+  width: 30px;
+  transition: transform 0.2s ease-in-out;
+}
+.social:hover { transform: scale(1.25); }
+.social-wide { width: 135px; }
+.social-wide:hover { transform: scale(1.1); }
+
+/* Ticket link */
+#ticket-box {
+  pointer-events: auto;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  outline: 3px dashed currentColor;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  font-family: hello-bloomie-serif, serif;
+  font-size: 1.25rem;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+#ticket-box:hover { transform: translateY(-10px); }
+
 /* Background layers for crossfade */
 .bg-layer {
   position: fixed;
@@ -12,6 +108,10 @@
 
 /* Info text */
 #scrolling-text {
+  display: inline-block;
+  max-width: 240px;
+  font-size: 1.5rem;
+  line-height: 1.375;
   transition: transform 0.25s ease;
   pointer-events: auto;
   cursor: default;
@@ -63,8 +163,10 @@
   cursor: pointer;
   opacity: 0.85;
   z-index: 1000;
-  padding: 0;
-  width: 28px;
+  padding: 8px;
+  width: 44px;
+  margin: -8px;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
@@ -94,7 +196,18 @@
 }
 
 @keyframes wiggle {
-  0%, 100% { transform: translate(-50%, -50%) rotate(-2deg); }
-  50%       { transform: translate(-50%, calc(-50% - 5px)) rotate(2deg); }
+  0%, 100% { transform: rotate(-2deg); }
+  50%       { transform: translateY(-5px) rotate(2deg); }
 }
 
+
+/* On phones the toggle would crowd the Mixcloud wordmark */
+@media (max-width: 480px) {
+  #sound-toggle { bottom: auto; top: 1.5rem; left: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-layer { transition: opacity 0.8s ease; transform: none; }
+  #scrolling-text, .social, #ticket-box, #sound-toggle { transition: none; }
+  .logo-shimmer, .wiggle { animation: none; }
+}

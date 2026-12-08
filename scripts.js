@@ -20,7 +20,10 @@ const elements = {
   frame2: document.getElementById("frame2"),
 };
 
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 let currentIndex = Math.floor(Math.random() * backgrounds.length);
+let nextIndex = currentIndex;
 let lastChangeTime = 0;
 let currentColor = "#FFFFFF";
 let bgLayerA = null;
@@ -82,7 +85,7 @@ function getContrastColor(hex) {
 }
 
 function initTicketBoxWiggle(ticketBox) {
-  if (!ticketBox || ticketBox.dataset.wiggleInit) return;
+  if (!ticketBox || ticketBox.dataset.wiggleInit || reduceMotion) return;
 
   ticketBox.dataset.wiggleInit = "true";
 
@@ -138,20 +141,24 @@ function setBackground(index) {
   activeBgLayer = activeBgLayer === "a" ? "b" : "a";
   document.body.style.color = currentColor;
   applyAccentColor();
+  preloadNextBackground();
 }
 
 function changeBackground() {
   const now = Date.now();
   if (now - lastChangeTime < throttleDuration) return;
 
-  let nextIndex;
-  do {
-    nextIndex = Math.floor(Math.random() * backgrounds.length);
-  } while (nextIndex === currentIndex && backgrounds.length > 1);
-
   currentIndex = nextIndex;
   setBackground(currentIndex);
   lastChangeTime = now;
+}
+
+// Pick and fetch the next photo now, so the crossfade never fades to black.
+function preloadNextBackground() {
+  do {
+    nextIndex = Math.floor(Math.random() * backgrounds.length);
+  } while (nextIndex === currentIndex && backgrounds.length > 1);
+  new Image().src = backgrounds[nextIndex];
 }
 
 function shouldIgnoreBackgroundChange(target) {
@@ -193,7 +200,7 @@ function initBackgroundRandomiser() {
 }
 
 function initFrameAnimation() {
-  if (!elements.frame1 || !elements.frame2) return;
+  if (!elements.frame1 || !elements.frame2 || reduceMotion) return;
 
   let currentFrame = 1;
 
@@ -226,6 +233,7 @@ function initPostIt() {
 }
 
 function initParallax() {
+  if (reduceMotion) return;
   const strength = 18;
 
   window.addEventListener('mousemove', (e) => {
@@ -241,7 +249,7 @@ function initParallax() {
 }
 
 function initPostItHover() {
-  if (!elements.postIt) return;
+  if (!elements.postIt || reduceMotion) return;
 
   const base = parseFloat(elements.postIt.dataset.angle || 0);
 
@@ -256,6 +264,7 @@ function initPostItHover() {
 }
 
 function initLogoShimmer() {
+  if (reduceMotion) return;
   function shimmer() {
     [elements.frame1, elements.frame2].forEach(frame => {
       const svg = frame?.querySelector('svg');
@@ -271,16 +280,27 @@ function initLogoShimmer() {
 }
 
 function initGlitterRain() {
+  if (reduceMotion) return;
   const canvas = document.createElement('canvas');
   canvas.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:5;';
+  canvas.setAttribute('aria-hidden', 'true');
   document.body.appendChild(canvas);
 
   const ctx = canvas.getContext('2d');
   const COUNT = 70;
 
+  let width = 0;
+  let height = 0;
+
   function resize() {
-    canvas.width  = window.innerWidth;
-    canvas.height = window.innerHeight;
+    const dpr = window.devicePixelRatio || 1;
+    width  = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width  = width * dpr;
+    canvas.height = height * dpr;
+    canvas.style.width  = `${width}px`;
+    canvas.style.height = `${height}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
   // Silver/white base with noticeable iridescent colour pops
@@ -299,8 +319,8 @@ function initGlitterRain() {
 
   function makeParticle(randomY = false) {
     return {
-      originX:      Math.random() * canvas.width,
-      y:            randomY ? Math.random() * canvas.height : -4,
+      originX:      Math.random() * width,
+      y:            randomY ? Math.random() * height : -4,
       size:         1.5 + Math.random() * 3,
       speed:        0.1 + Math.random() * 0.35,
       swayFreq:     0.3 + Math.random() * 0.6,
@@ -316,7 +336,7 @@ function initGlitterRain() {
   let particles = Array.from({ length: COUNT }, () => makeParticle(true));
 
   function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, width, height);
     const now = Date.now() / 1000;
 
     for (const p of particles) {
@@ -343,7 +363,7 @@ function initGlitterRain() {
 
       p.y += p.speed;
 
-      if (p.y > canvas.height + 4) Object.assign(p, makeParticle());
+      if (p.y > height + 4) Object.assign(p, makeParticle());
     }
 
     requestAnimationFrame(draw);
@@ -368,7 +388,8 @@ function initAmbientSound() {
 
   const btn = document.createElement('button');
   btn.id = 'sound-toggle';
-  btn.setAttribute('aria-label', 'Toggle sound');
+  btn.setAttribute('aria-label', 'Background sound');
+  btn.setAttribute('aria-pressed', 'false');
   btn.innerHTML = ICON_OFF;
   btn.classList.add('muted');
   document.body.appendChild(btn);
@@ -378,7 +399,10 @@ function initAmbientSound() {
     muted = !muted;
     btn.innerHTML = muted ? ICON_OFF : ICON_ON;
     btn.classList.toggle('muted', muted);
+    btn.setAttribute('aria-pressed', String(!muted));
 
+    // The 2.6 MB track is fetched only once someone asks for sound.
+    if (!muted && !started) await buildAudio();
     if (!gainNode) return;
     const ctx = gainNode.context;
     if (!muted) {
@@ -412,8 +436,6 @@ function initAmbientSound() {
       console.error('Audio failed to load:', err);
     }
   }
-
-  buildAudio();
 }
 
 function initInjectedLogos() {
